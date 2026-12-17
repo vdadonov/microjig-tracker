@@ -1,0 +1,63 @@
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #252932;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #8b93a5;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+}
+
+.statBadge {
+  padding: 6px 12px;
+  background-color: #181a1f;
+  border: 1px solid #2a2e37;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #c5cbd8;
+}
+
+.statHighlight {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.emptyState {
+  padding: 48px 16px;
+  text-align: center;
+  color: #8b93a5;
+  background-color: #181a1f;
+  border: 1px dashed #2a2e37;
+  border-radius: 12px;
+}

@@ -1,122 +1,63 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback } from "react";
+import type { Lure } from "./types/lure";
+import { useLures } from "./hooks/useLures";
+import { LureCard } from "./components/LureCard/LureCard";
+import styles from "./App.module.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export function App() {
+  const { filteredLures, stats, changePacksCount, deleteLure } = useLures();
+
+  const handleEdit = useCallback((lure: Lure) => {
+    console.log("Редактирование приманки:", lure);
+  }, []);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className={styles.container}>
+      <header className={styles.header}>
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+          <h1 className={styles.title}>MicroJig Box</h1>
+          <p className={styles.subtitle}>
+            Арсенал и остатки силиконовых приманок
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className={styles.stats}>
+          <div className={styles.statBadge}>
+            Моделей: <strong>{stats.totalModels}</strong>
+          </div>
+          <div className={styles.statBadge}>
+            Всего пачек: <strong>{stats.totalPacks}</strong>
+          </div>
+          <div className={styles.statBadge}>
+            Закончились:{" "}
+            <span className={styles.statHighlight}>
+              {stats.outOfStockCount}
+            </span>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <main>
+        {filteredLures.length > 0 ? (
+          <div className={styles.grid}>
+            {filteredLures.map((lure) => (
+              <LureCard
+                key={lure.id}
+                lure={lure}
+                onChangePacks={changePacksCount}
+                onEdit={handleEdit}
+                onDelete={deleteLure}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className={styles.emptyState}>
+            Приманки не найдены. Попробуйте изменить фильтры или добавить новую
+            позицию.
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
-
-export default App
+export default App;
