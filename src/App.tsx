@@ -2,10 +2,19 @@ import { useCallback } from "react";
 import type { Lure } from "./types/lure";
 import { useLures } from "./hooks/useLures";
 import { LureCard } from "./components/LureCard/LureCard";
+import { FilterBar } from './components/FilterBar/FilterBar';
 import styles from "./App.module.css";
 
 export function App() {
-  const { filteredLures, stats, changePacksCount, deleteLure } = useLures();
+  const {
+    filteredLures,
+    filters,
+    stats,
+    changePacksCount,
+    deleteLure,
+    updateFilter,
+    resetFilters,
+  } = useLures();
 
   const handleEdit = useCallback((lure: Lure) => {
     console.log("Редактирование приманки:", lure);
@@ -36,6 +45,12 @@ export function App() {
           </div>
         </div>
       </header>
+
+      <FilterBar
+        filters={filters}
+        onUpdateFilter={updateFilter}
+        onReset={resetFilters}
+      />
 
       <main>
         {filteredLures.length > 0 ? (

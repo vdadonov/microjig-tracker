@@ -32,15 +32,13 @@ export function useLures() {
 
   const updateLure = useCallback(
     (id: string, updatedFields: Partial<NewLureInput>) => {
-      setLures(
-        (prev) => {
-          prev.map((lure) =>
-            lure.id === id ? { ...lure, ...updatedFields } : lure,
-          );
-        },
-        [setLures],
-      );
+      setLures((prev) => {
+        prev.map((lure) =>
+          lure.id === id ? { ...lure, ...updatedFields } : lure,
+        );
+      });
     },
+    [setLures],
   );
 
   const deleteLure = useCallback(

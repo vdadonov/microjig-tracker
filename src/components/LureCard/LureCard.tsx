@@ -1,6 +1,6 @@
 import { memo } from "react";
-import type { Lure } from "../../types/lure";
-import { LURE_SHAPES, COLOR_GROUPS, HOOK_TYPES } from "../../types/lure";
+import type { Lure } from "@/types/lure";
+import { LURE_SHAPES, COLOR_GROUPS, HOOK_TYPES } from "@/types/lure";
 import styles from "./LureCard.module.css";
 
 interface LureCardProps {

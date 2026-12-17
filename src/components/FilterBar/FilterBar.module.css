@@ -1,0 +1,132 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background-color: #181a1f;
+  border: 1px solid #2a2e37;
+  border-radius: 12px;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 840px) {
+  .topRow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .searchInput {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .topRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.searchInput,
+.select {
+  height: 38px;
+  padding: 0 12px;
+  background-color: #121417;
+  border: 1px solid #2e333e;
+  border-radius: 8px;
+  color: #e6e8ec;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.searchInput:focus,
+.select:focus {
+  border-color: #6b4c9a;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #c5cbd8;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.checkboxLabel input {
+  width: 16px;
+  height: 16px;
+  accent-color: #6b4c9a;
+  cursor: pointer;
+}
+
+.bottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #252932;
+}
+
+.weightsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.weightsLabel {
+  margin-right: 4px;
+  font-size: 13px;
+  color: #8b93a5;
+}
+
+.weightBtn {
+  height: 28px;
+  padding: 0 10px;
+  background-color: #232730;
+  border: 1px solid #323846;
+  border-radius: 6px;
+  color: #c5cbd8;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.weightBtn:hover {
+  border-color: #4b5364;
+  color: #ffffff;
+}
+
+.weightBtnActive {
+  background-color: #6b4c9a;
+  border-color: #8462b8;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.resetBtn {
+  height: 28px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid #3f4654;
+  border-radius: 6px;
+  color: #9ba3b5;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.resetBtn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
